@@ -905,6 +905,49 @@ if(firstBtn) openAdd.className = firstBtn.className;
   });
 })();
 </script>
-
+<style>
+#aiBtn{position:fixed;left:18px;bottom:18px;z-index:99;width:56px;height:56px;border-radius:50%;background:linear-gradient(100deg,#E8C779,#B88935);color:#211B10;font-size:24px;box-shadow:0 10px 30px #0008}
+#aiBox{position:fixed;left:18px;bottom:84px;z-index:99;width:min(340px,calc(100vw - 36px));background:var(--cd);color:var(--tx);border:1px solid #C49A4566;border-radius:18px;overflow:hidden;display:none;box-shadow:0 20px 50px #0009}
+#aiBox.open{display:block}
+#aiHead{padding:14px 16px;background:linear-gradient(100deg,#E8C779,#B88935);color:#211B10;font-weight:700}
+#aiMsgs{height:320px;overflow:auto;padding:14px;display:grid;gap:10px;align-content:start}
+.msg{padding:10px 12px;border-radius:14px;font-size:14px;max-width:88%;line-height:1.55;white-space:pre-line}
+.bot{background:#C49A4522}.me{background:#C49A45;color:#211B10;justify-self:end}
+#aiForm{display:flex;gap:8px;padding:12px;border-top:1px solid var(--ln)}
+#aiForm input{flex:1}#aiForm button{background:#C49A45;color:#211B10;padding:0 16px;border-radius:12px;font-weight:700}
+.q{display:flex;flex-wrap:wrap;gap:6px}.q button{border:1px solid #C49A45;border-radius:99px;padding:6px 11px;font-size:12px;color:var(--tx)}
+</style>
+<button id="aiBtn">💬</button>
+<div id="aiBox"><div id="aiHead">WEB PLUG Assistant ✦<br><small>Ask me about Abdulrayman</small></div><div id="aiMsgs"></div>
+<form id="aiForm"><input id="aiIn" placeholder="Ask me anything..." autocomplete="off"><button>Send</button></form></div>
+<script>
+var aiBox=document.getElementById('aiBox'),aiMsgs=document.getElementById('aiMsgs'),aiIn=document.getElementById('aiIn');
+function txt(e){return e?e.innerText.replace(/\s+/g,' ').trim():''}
+function titles(sel){var a=[],e=document.querySelectorAll(sel);for(var i=0;i<e.length;i++)a.push(txt(e[i]));return a}
+function add(t,c){var d=document.createElement('div');d.className='msg '+c;d.innerHTML=t;aiMsgs.appendChild(d);aiMsgs.scrollTop=aiMsgs.scrollHeight;return d}
+function bot(t){add(t,'bot')}
+function quick(){var d=add('','bot');d.innerHTML='<div class="q"><button>Who is he?</button><button>Price list</button><button>Show me his work</button><button>WhatsApp him</button></div>';var b=d.querySelectorAll('button');for(var i=0;i<b.length;i++)b[i].onclick=function(){ask(this.textContent)}}
+function ask(t){add(t,'me');setTimeout(function(){bot(answer(t))},400)}
+function aboutTalk(){return "Mushud Abdulrayman is the founder of WEB PLUG, a web design and development brand based in Ibadan, Nigeria.\n\nHe builds fast, modern websites designed to help businesses look professional and attract more customers. He has completed 10+ projects for 30+ happy clients and works remotely with clients anywhere.\n\nWould you like a website for your business?"}
+function priceTalk(){var cards=document.querySelectorAll('#pr .c'),out=[];for(var i=0;i<cards.length;i++){out.push("• "+txt(cards[i].querySelector('h3'))+": "+txt(cards[i].querySelector('.big')))}return "Here is a summary of the packages:\n"+out.join("\n")+"\n\nThe Starter package is ideal for a small business website, while the Business package is best if you want to sell online and accept payments. Which one suits your needs?"}
+function workTalk(){return "He has worked on different types of projects, including:\n• "+titles('#pj h3').join("\n• ")+"\n\nYou can view them in the Projects section. Which style is closest to what you need?"}
+function serviceTalk(){return "He can help you with:\n• "+titles('#sv h3').join("\n• ")+"\n\nHe also offers flyer, logo and social media design. What does your business need most?"}
+function answer(q){
+ var s=q.toLowerCase().trim();
+ if(s=='hi'||s=='hello'||s=='hey'||s.indexOf('good ')===0)return "Hello, welcome to WEB PLUG. Would you like to know about Abdulrayman, his prices, or his previous work?";
+ if(/who|about|school|experience|learn|education/.test(s))return aboutTalk();
+ if(/price|cost|how much|starter|5 pages|package/.test(s))return priceTalk();
+ if(/work|project|portfolio|show me|sample/.test(s))return workTalk();
+ if(/service|offer|shop|store|flyer|logo|build/.test(s))return serviceTalk();
+ if(/skill|wordpress|react|html|paystack|flutterwave|seo/.test(s))return "His skills include HTML, CSS, JavaScript, Tailwind CSS, React and WordPress. He can also set up Paystack or Flutterwave payments, WhatsApp integration and basic SEO.";
+ if(/where|location|ibadan|remote|based/.test(s))return "He is based in Ibadan, Oyo State, Nigeria, and works remotely with clients anywhere.";
+ if(/contact|whatsapp|hire|start|yes|okay/.test(s))return "You can speak with him directly here:\n<a href='https://wa.me/2348163072158' target='_blank'><b>Chat with Abdulrayman on WhatsApp ↗</b></a>\nEmail: mushudabdulrayman@gmail.com";
+ if(/thank/.test(s))return "You are welcome. Is there anything else you would like to know?";
+ if(/bye/.test(s))return "Goodbye, and thank you for visiting WEB PLUG.";
+ return "I may not have that information yet. You can ask me about Abdulrayman, his services, prices or previous work, or chat with him directly on WhatsApp.";
+}
+document.getElementById('aiBtn').onclick=function(){aiBox.classList.toggle('open');if(!aiMsgs.children.length){bot("Hello, welcome to WEB PLUG. Ask me about Abdulrayman, his services or his prices.");quick()}};
+document.getElementById('aiForm').onsubmit=function(e){e.preventDefault();if(aiIn.value.trim()){ask(aiIn.value.trim());aiIn.value=''}};
+</script>
 </body>
 </html>
